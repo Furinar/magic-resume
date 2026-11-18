@@ -118,6 +118,7 @@ export interface Experience {
   id: string;
   company: string;
   position: string;
+  subtitleAsTechStack?: boolean;
   date: string;
   details: string;
   visible?: boolean;
@@ -135,6 +136,7 @@ export interface Project {
   id: string;
   name: string;
   role: string;
+  subtitleAsTechStack?: boolean;
   date: string;
   description: string;
   visible: boolean;

@@ -1,0 +1,32 @@
+.techStack > .title {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 50%;
+  overflow-wrap: anywhere;
+}
+
+.techStack > .subtitle {
+  flex: 1 1 0%;
+  min-width: 0;
+  margin-left: 0;
+  font-size: 0.875em;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.techStack > .date {
+  flex: 0 1 auto;
+  max-width: 35%;
+  margin-left: 0.55em;
+  overflow-wrap: anywhere;
+}
+
+.techStack > .date:empty {
+  display: none;
+}
+
+@media print {
+  .entry {
+    break-inside: avoid-page;
+  }
+}

@@ -10,6 +10,7 @@ import {
 import { ChevronDown, Eye, EyeOff, GripVertical, Trash2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import Field from "../Field";
+import TechStackOption from "../TechStackOption";
 import ThemeModal from "@/components/shared/ThemeModal";
 import { useTranslations } from "@/i18n/compat/client";
 import { Project } from "@/types/resume";
@@ -41,12 +42,16 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({ project, onSave }) => {
             onChange={(value) => handleChange("name", value)}
             placeholder={t("placeholders.name")}
           />
-          <Field
-            label={t("labels.role")}
-            value={project.role}
-            onChange={(value) => handleChange("role", value)}
-            placeholder={t("placeholders.role")}
-          />
+          <div>
+            <Field
+              label={t("labels.role")}
+              value={project.role}
+              onChange={(value) => handleChange("role", value)}
+              placeholder={t("placeholders.role")}
+            />
+            <TechStackOption checked={project.subtitleAsTechStack}
+              onChange={(subtitleAsTechStack) => onSave({ ...project, subtitleAsTechStack })} />
+          </div>
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between font-medium">

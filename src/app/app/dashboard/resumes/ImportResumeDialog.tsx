@@ -33,7 +33,7 @@ interface ImportResumeDialogProps {
   onOpenChange: (open: boolean) => void;
   jsonFileInputRef: React.RefObject<HTMLInputElement>;
   pdfFileInputRef: React.RefObject<HTMLInputElement>;
-  onJsonFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onJsonImport: (source: File | string) => void;
   onPdfFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -79,7 +79,7 @@ export const ImportResumeDialog = ({
   onOpenChange,
   jsonFileInputRef,
   pdfFileInputRef,
-  onJsonFileChange,
+  onJsonImport,
   onPdfFileChange,
 }: ImportResumeDialogProps) => {
   const t = useTranslations();
@@ -116,7 +116,11 @@ export const ImportResumeDialog = ({
         type="file"
         accept=".json,application/json"
         className="hidden"
-        onChange={onJsonFileChange}
+        onChange={(event) => {
+          const file = event.currentTarget.files?.[0];
+          event.currentTarget.value = "";
+          if (file) onJsonImport(file);
+        }}
       />
       <input
         ref={pdfFileInputRef}
@@ -149,6 +153,12 @@ export const ImportResumeDialog = ({
               type="button"
               disabled={isImporting}
               onClick={() => jsonFileInputRef.current?.click()}
+              onPaste={(event) => {
+                const text = event.clipboardData.getData("text/plain");
+                if (!text.trim()) return;
+                event.preventDefault();
+                onJsonImport(text);
+              }}
               className={cn(
                 "group flex w-full items-center gap-3.5 rounded-xl border border-border/80 bg-white px-4 py-3.5 text-left transition-colors dark:border-border/70 dark:bg-card",
                 "hover:border-foreground/20 hover:bg-secondary/20 dark:hover:bg-secondary/35",

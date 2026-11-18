@@ -137,9 +137,12 @@ export const ResumeWorkbench = () => {
         toast.success(t("previewDock.copyResume.success"));
     };
 
-    const importResumeFromJson = async (file: File) => {
-        const content = await file.text();
+    const importResumeFromJson = async (source: File | string) => {
+        const content = typeof source === "string" ? source : await source.text();
         const config = JSON.parse(content);
+        if (!config || typeof config !== "object" || Array.isArray(config)) {
+            throw new Error("Expected a resume configuration object");
+        }
         const now = new Date().toISOString();
         const { generateUUID } = await import("@/utils/uuid");
         const { initialResumeState } = await import("@/config/initialResumeData");
@@ -221,16 +224,12 @@ export const ResumeWorkbench = () => {
         router.push({ to: "/app/workbench/$id", params: { id: resumeId } });
     };
 
-    const handleJsonFileChange = async (
-        event: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        const file = event.target.files?.[0];
-        event.target.value = "";
-        if (!file || isImporting) return;
+    const handleJsonImport = async (source: File | string) => {
+        if (isImporting) return;
 
         try {
             setIsImporting(true);
-            await importResumeFromJson(file);
+            await importResumeFromJson(source);
         } catch (error) {
             console.error("Import JSON error:", error);
             toast.error(t("dashboard.resumes.importError"));
@@ -430,7 +429,7 @@ export const ResumeWorkbench = () => {
                     onOpenChange={setIsImportDialogOpen}
                     jsonFileInputRef={jsonFileInputRef}
                     pdfFileInputRef={pdfFileInputRef}
-                    onJsonFileChange={handleJsonFileChange}
+                    onJsonImport={handleJsonImport}
                     onPdfFileChange={handlePdfFileChange}
                 />
             </motion.div>

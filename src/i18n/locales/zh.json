@@ -211,7 +211,7 @@
         "title": "导入简历",
         "aiSectionTitle": "AI 识别导入",
         "jsonTitle": "导入 JSON",
-        "jsonDescription": "导入已导出的简历配置文件（.json）",
+        "jsonDescription": "选择 .json 文件，或聚焦此按钮后直接粘贴简历 JSON。",
         "pdfTitle": "导入 PDF",
         "pdfDescription": "使用所选视觉模型提取内容，支持最多 10 页、20 MB 的 PDF",
         "importing": "正在导入，请稍候...",
@@ -800,13 +800,13 @@
     "experienceItem": {
       "labels": {
         "company": "公司名称",
-        "position": "岗位",
+        "position": "岗位或技术栈",
         "date": "工作时间",
         "details": "工作职责"
       },
       "placeholders": {
         "company": "请输入公司名称",
-        "position": "如：前端工程师",
+        "position": "如：前端工程师，或 React · Node.js",
         "date": "如：2020-至今",
         "details": "描述你在这份工作中的职责和成就"
       },
@@ -843,7 +843,7 @@
     "projectItem": {
       "labels": {
         "name": "项目名称",
-        "role": "项目角色",
+        "role": "项目角色或技术栈",
         "date": "项目时间",
         "description": "项目描述",
         "link": "项目链接",
@@ -851,7 +851,7 @@
       },
       "placeholders": {
         "name": "请输入项目名称",
-        "role": "你在项目中的角色",
+        "role": "如：项目负责人，或 Go · PostgreSQL",
         "date": "项目时间范围",
         "description": "简要描述项目背景和目标",
         "link": "项目链接",
@@ -1031,7 +1031,8 @@
   "field": {
     "selectDate": "选择日期",
     "enterYear": "输入年份",
-    "toPresent": "至今"
+    "toPresent": "至今",
+    "asTechStack": "作为技术栈右对齐"
   },
   "richEditor": {
     "bold": "加粗",

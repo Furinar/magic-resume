@@ -9,6 +9,7 @@ import {
 import { ChevronDown, Eye, EyeOff, GripVertical, Trash2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import Field from "../Field";
+import TechStackOption from "../TechStackOption";
 import { Experience } from "@/types/resume";
 import ThemeModal from "@/components/shared/ThemeModal";
 import { useResumeStore } from "@/store/useResumeStore";
@@ -45,12 +46,16 @@ const ProjectEditor: React.FC<ProjectEditorProps> = ({
             onChange={(value) => handleChange("company", value)}
             placeholder={t("placeholders.company")}
           />
-          <Field
-            label={t("labels.position")}
-            value={experience.position}
-            onChange={(value) => handleChange("position", value)}
-            placeholder={t("placeholders.position")}
-          />
+          <div>
+            <Field
+              label={t("labels.position")}
+              value={experience.position}
+              onChange={(value) => handleChange("position", value)}
+              placeholder={t("placeholders.position")}
+            />
+            <TechStackOption checked={experience.subtitleAsTechStack}
+              onChange={(subtitleAsTechStack) => onSave({ ...experience, subtitleAsTechStack })} />
+          </div>
         </div>
         <div className="bg-card rounded-xl p-3 border border-border">
           <LogoSelector
